@@ -12,6 +12,27 @@ const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 const TIMEOUT_MS = Number(process.env.CHAT_TIMEOUT_MS) || 12000;
 const MAX_QUESTION_LENGTH = 400;
 
+// Gemini 2.5 models "think" before answering, and those hidden thinking tokens
+// are billed against maxOutputTokens. With the old cap of 220 the thinking
+// alone used ~200, so the visible reply was cut off after a few words
+// (finishReason MAX_TOKENS) — Coral appeared to stop mid-sentence. A two-line
+// answer needs no deliberation, so thinking is switched off where the model
+// allows it (2.5 Flash does; other models ignore or reject the field, so it is
+// only sent for Flash), and the cap leaves real headroom either way.
+const MAX_OUTPUT_TOKENS = 400;
+const CAN_DISABLE_THINKING = /gemini-2\.5-flash/.test(MODEL);
+
+/**
+ * Cuts a truncated reply back to the end of its last complete sentence.
+ * Returns '' when there is not even one, so the caller treats it as a failed
+ * reply and the client falls back to Coral's offline answers.
+ */
+function trimToLastSentence(text) {
+  const sentenceEnds = [...text.matchAll(/(?<!\b(?:Fr|Dr|Mr|Ms|St|vs))[.!?](?=\s|$)/g)];
+  const last = sentenceEnds[sentenceEnds.length - 1];
+  return last ? text.slice(0, last.index + 1).trim() : '';
+}
+
 // Per-IP sliding window. Lives in the function instance's memory: it resets on
 // cold start and isn't shared across regions, which is fine as a speed bump on
 // top of Gemini's own quota. Swap in Upstash/Vercel KV if abuse ever shows up.
@@ -162,8 +183,9 @@ export default async function handler(req, res) {
           contents,
           generationConfig: {
             temperature: 0.85,
-            maxOutputTokens: 220,
+            maxOutputTokens: MAX_OUTPUT_TOKENS,
             topP: 0.95,
+            ...(CAN_DISABLE_THINKING ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
           },
           safetySettings: [
             { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_ONLY_HIGH' },
@@ -181,10 +203,19 @@ export default async function handler(req, res) {
     }
 
     const data = await response.json();
-    const reply = data?.candidates?.[0]?.content?.parts
+    const candidate = data?.candidates?.[0];
+    let reply = candidate?.content?.parts
       ?.map((part) => part.text || '')
       .join('')
       .trim();
+
+    // Should be rare now that thinking no longer eats the budget, but a reply
+    // that still hits the cap is cut back to its last whole sentence rather
+    // than shown stopping mid-word.
+    if (reply && candidate?.finishReason === 'MAX_TOKENS') {
+      console.warn('[coral] reply hit the token cap', JSON.stringify(data?.usageMetadata));
+      reply = trimToLastSentence(reply);
+    }
 
     if (!reply) {
       return res.status(502).json({ error: 'Coral came back empty-handed.' });

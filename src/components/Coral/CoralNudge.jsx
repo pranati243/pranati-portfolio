@@ -4,7 +4,7 @@ import { useCoral } from '../../context/CoralContext.jsx';
 const DISMISSED_KEY = 'pa-coral-nudge-dismissed';
 const IDLE_DELAY_MS = 6500;
 const SCROLL_TRIGGER_PX = 480;
-const AUTO_HIDE_MS = 14000;
+const AUTO_HIDE_MS = 9000;
 
 const wasDismissed = () => {
   try {
@@ -45,17 +45,27 @@ export default function CoralNudge() {
   useEffect(() => {
     if (retired) return undefined;
 
-    const reveal = () => setVisible(true);
+    // Once per page load. Without this guard every later scroll event past
+    // the trigger point revealed it again, so after hiding itself it popped
+    // straight back and sat over the content for the whole visit.
+    let shown = false;
+    const stopListening = () => window.removeEventListener('scroll', onScroll);
+    const reveal = () => {
+      if (shown) return;
+      shown = true;
+      stopListening();
+      setVisible(true);
+    };
 
     const timer = setTimeout(reveal, IDLE_DELAY_MS);
-    const onScroll = () => {
+    function onScroll() {
       if (window.scrollY > SCROLL_TRIGGER_PX) reveal();
-    };
+    }
 
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       clearTimeout(timer);
-      window.removeEventListener('scroll', onScroll);
+      stopListening();
     };
   }, [retired]);
 

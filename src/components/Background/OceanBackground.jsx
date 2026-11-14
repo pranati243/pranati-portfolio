@@ -1,6 +1,8 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import GradientBackground from './GradientBackground.jsx';
 import CanvasOceanBackground from './CanvasOceanBackground.jsx';
+import SurfaceWaves from './SurfaceWaves.jsx';
+import ClickBubbles from './ClickBubbles.jsx';
 import { useOcean } from '../../context/OceanContext.jsx';
 import { isWebGLSupported } from '../../utils/deviceDetection.js';
 import './background.css';
@@ -41,23 +43,32 @@ export default function OceanBackground() {
   const handleReady = useCallback(() => setSceneReady(true), []);
 
   return (
-    <div className="ocean-layer">
-      {/* Always present underneath: the page is never blank or black. */}
-      <GradientBackground showWaves bubbleCount={calm ? 12 : 8} />
+    <>
+      <div className="ocean-layer">
+        {/* Always present underneath: the page is never blank or black. */}
+        <GradientBackground bubbleCount={calm ? 12 : 8} />
 
-      {tier === TIER.webgl && (
-        <div className={`ocean-layer__scene${sceneReady ? ' is-ready' : ''}`}>
-          <Suspense fallback={null}>
-            <ThreeOceanBackground onFail={handleFail} onReady={handleReady} />
-          </Suspense>
-        </div>
-      )}
+        {tier === TIER.webgl && (
+          <div className={`ocean-layer__scene${sceneReady ? ' is-ready' : ''}`}>
+            <Suspense fallback={null}>
+              <ThreeOceanBackground onFail={handleFail} onReady={handleReady} />
+            </Suspense>
+          </div>
+        )}
 
-      {tier === TIER.canvas2d && (
-        <div className="ocean-layer__scene is-ready">
-          <CanvasOceanBackground />
-        </div>
-      )}
-    </div>
+        {tier === TIER.canvas2d && (
+          <div className="ocean-layer__scene is-ready">
+            <CanvasOceanBackground />
+          </div>
+        )}
+
+        {/* Last, so it paints over whichever scene tier is active. */}
+        <SurfaceWaves />
+      </div>
+
+      {/* Its own layer, outside the ocean's: it has to stack above the water
+          but below the page content. */}
+      <ClickBubbles />
+    </>
   );
 }

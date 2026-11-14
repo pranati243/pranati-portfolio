@@ -11,8 +11,22 @@ export const COLOR_PALETTE = {
   seabed: '#0a4f5c',
 };
 
+/**
+ * The water column, top to bottom. The scene's background and fog slide
+ * through these as the page scrolls (see DepthAtmosphere), so "scroll to
+ * descend" is something you can actually see: sunlit near the surface, the
+ * familiar navy mid-page, close to black by the time you reach Contact.
+ * `midAt` is the scroll progress at which the middle colour is reached.
+ */
+export const DEPTH_COLORS = {
+  surface: '#0b4f74',
+  mid: '#0a2540',
+  abyss: '#030d1c',
+  midAt: 0.42,
+};
+
 export const FOG_CONFIG = {
-  color: COLOR_PALETTE.deepWater,
+  color: DEPTH_COLORS.surface,
   near: 9,
   far: 46,
 };
@@ -56,7 +70,7 @@ export const FISH_COLORS = ['#38BDF8', '#60A5FA', '#14B8A6', '#0EA5E9'];
  * these sit in the same tonal family as the water instead of on top of it.
  * Coral the character keeps the brighter pinks; the scenery does not.
  */
-export const CORAL_COLORS = ['#8C5A6E', '#9E6E62', '#6E5A7D'];
+export const CORAL_COLORS = ['#A85F7C', '#B07A66', '#7F63A3'];
 
 /**
  * Per-system frame budgets. Each system tracks its own last-update timestamp

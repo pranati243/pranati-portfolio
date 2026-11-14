@@ -19,13 +19,15 @@
   z-index: 0;
 }
 
+/* The whole water column is painted four viewports tall and slid by --depth
+   (0 at the top of the page, 1 at the bottom — set by utils/depth.js), so the
+   colour behind the page goes from sunlit to near-black as you scroll. */
 .ocean-bg__gradient {
   position: absolute;
   inset: 0;
   background: var(--gradient-depth);
-  background-size: 100% 220%;
-  background-position: 0% 0%;
-  animation: gradientShift 26s ease-in-out infinite;
+  background-size: 100% 400%;
+  background-position: 0% calc(var(--depth, 0) * 100%);
 }
 
 .ocean-bg__vignette {
@@ -36,17 +38,35 @@
     radial-gradient(100% 70% at 50% 110%, rgba(2, 10, 22, 0.75), transparent 55%);
 }
 
-/* ---- Surface waves ------------------------------------------------------- */
+/* ---- The surface, seen from below ---------------------------------------- */
 
-.ocean-bg__surface {
+/* Rises out of view and fades as the page scrolls: gone by the time the hero
+   has scrolled away, so it only ever reads as "just under the surface". */
+.ocean-surface {
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 190px;
+  right: 0;
+  height: 170px;
+  opacity: clamp(0, calc(1 - var(--depth, 0) * 9), 1);
+  transform: translate3d(0, calc(var(--depth, 0) * -700px), 0);
 }
 
-.ocean-bg__wave {
+.ocean-surface__light {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 340px;
+  background: linear-gradient(
+    180deg,
+    rgba(170, 235, 255, 0.3) 0%,
+    rgba(120, 215, 255, 0.09) 45%,
+    transparent 100%
+  );
+}
+
+.ocean-surface__wave {
   position: absolute;
   top: 0;
   left: 0;
@@ -54,14 +74,18 @@
   height: 100%;
 }
 
-.ocean-bg__wave--back {
-  animation: waveSlide 24s linear infinite;
-  opacity: 0.9;
+.ocean-surface__wave--back {
+  animation: waveSlide 28s linear infinite;
 }
 
-.ocean-bg__wave--front {
-  height: 78%;
-  animation: waveSlide 15s linear infinite reverse;
+.ocean-surface__wave--mid {
+  height: 84%;
+  animation: waveSlide 19s linear infinite reverse;
+}
+
+.ocean-surface__wave--front {
+  height: 66%;
+  animation: waveSlide 12s linear infinite;
 }
 
 /* ---- Rising bubbles ------------------------------------------------------ */
@@ -87,6 +111,63 @@
   animation-name: bubbleRise;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
+}
+
+/* ---- Click-to-bubble ----------------------------------------------------- */
+
+/* Above the ocean (z -1), below the content (z 10): bursts rise behind cards. */
+.click-bubbles {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.click-bubbles__bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 30%,
+    rgba(255, 255, 255, 0.9),
+    rgba(224, 247, 255, 0.4) 45%,
+    rgba(56, 189, 248, 0.14) 70%,
+    transparent 72%
+  );
+  box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.6), 0 0 10px rgba(56, 189, 248, 0.4);
+  opacity: 0;
+  animation: clickBubble 1.6s ease-out forwards;
+}
+
+.click-bubbles__ring {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(190, 240, 255, 0.75);
+  animation: clickRing 700ms ease-out forwards;
+}
+
+@keyframes clickBubble {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.3);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 0px), var(--rise, -180px), 0) scale(1.15);
+  }
+}
+
+@keyframes clickRing {
+  to {
+    transform: scale(5.5);
+    opacity: 0;
+  }
 }
 
 /* ---- WebGL / 2D canvas layer -------------------------------------------- */
@@ -123,14 +204,13 @@
 }
 
 @media (max-width: 640px) {
-  .ocean-bg__surface {
-    height: 120px;
+  .ocean-surface {
+    height: 110px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ocean-bg__gradient,
-  .ocean-bg__wave,
+  .ocean-surface__wave,
   .ocean-bg__bubble {
     animation: none;
   }

@@ -242,10 +242,11 @@ h3 {
 
 @media (min-width: 768px) {
   .section {
-    padding-block: var(--space-4xl);
+    padding-block: 5rem;
   }
 }
 
+/* Only the error screen uses this now — sections no longer sit in a panel. */
 .section__panel {
   padding: var(--space-xl) var(--space-lg);
 }
@@ -267,6 +268,7 @@ h3 {
   text-transform: uppercase;
   color: var(--ocean-accent-cyan);
   margin-bottom: var(--space-sm);
+  text-shadow: var(--shadow-text);
 }
 
 .section__eyebrow::before {
@@ -277,11 +279,13 @@ h3 {
   background: var(--gradient-accent);
 }
 
+/* Same serif as the hero greeting, so that face is the site's heading voice
+   rather than something that appears exactly once. */
 .section__title {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  text-shadow: 0 0 26px rgba(56, 189, 248, 0.28);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-shadow: var(--shadow-text), 0 0 26px rgba(56, 189, 248, 0.28);
 }
 
 .section__lead {
@@ -289,20 +293,50 @@ h3 {
   max-width: 62ch;
   color: var(--text-secondary);
   font-size: var(--text-lg);
+  text-shadow: var(--shadow-text);
 }
 
 .section__header {
   margin-bottom: var(--space-xl);
 }
 
-.divider {
-  width: min(100%, var(--max-width));
-  height: 1px;
-  margin-inline: auto;
-  border: 0;
-  background: var(--gradient-divider);
+/* ---- Wave divider between sections ---------------------------------------- */
+
+.wave-divider {
   position: relative;
   z-index: var(--z-content);
+  width: min(100% - 2 * var(--space-md), var(--max-width));
+  height: 30px;
+  margin-inline: auto;
+  overflow: hidden;
+  /* Fades out toward both ends instead of stopping dead at the container. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+.wave-divider__line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 24px;
+  fill: none;
+  stroke: rgba(56, 189, 248, 0.55);
+  stroke-width: 1.5;
+  animation: waveSlide 16s linear infinite;
+}
+
+.wave-divider__line--echo {
+  top: 6px;
+  stroke: rgba(94, 234, 212, 0.25);
+  animation-duration: 25s;
+  animation-direction: reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-divider__line {
+    animation: none;
+  }
 }
 
 /* =========================================================================

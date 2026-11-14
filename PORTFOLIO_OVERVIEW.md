@@ -142,6 +142,29 @@ GradientBackground (always mounted, underneath everything)
   - `ParticleSystem` (~1800 marine-snow points, additive blending), `CausticsEffect` (procedural
     canvas texture, not a real caustics shader), `LightRays`, `OceanFloor` (simplex-noise displaced).
   - `InteractiveCamera` — parallax on pointer move, and the camera **sinks** as the page scrolls.
+- **The descent** (`src/utils/depth.js`): one passive scroll listener turns scroll progress into a
+  shared `depthState.progress` value and a `--depth` CSS custom property. Everything depth-aware
+  reads one of those two, so nothing re-renders on scroll:
+  - `three/DepthAtmosphere.jsx` slides the scene's background and fog from sunlit teal through navy
+    to near-black; `Lighting.jsx` dims the ambient and sun lights; `LightRays.jsx` fades the shafts out.
+  - `GradientBackground`'s gradient is painted four viewports tall and positioned by `--depth`, so
+    calm mode descends too.
+  - `SurfaceWaves.jsx` (the water's surface seen from below) sits *above* the canvas and rises out
+    of view as `--depth` grows. The waves originally lived under the opaque canvas and were invisible
+    outside calm mode.
+  - `common/DepthGauge.jsx` is the dive-computer readout bottom-left (0–1200 m, with the real
+    sunlight/twilight/midnight zone names).
+- **Depth-zone life**: `three/Whale.jsx` crosses far behind the page every minute or so (surface to
+  ~1000 m); `three/Plankton.jsx` (twinkling bioluminescent points) and `three/Anglerfish.jsx`
+  (lit by their own lures) only appear as the water goes dark. Phones get fewer plankton and no
+  real point lights on the lures.
+- **Click bubbles** (`Background/ClickBubbles.jsx`): clicking open water spawns a burst of bubbles
+  and a ripple. Imperative DOM on a layer between the ocean and the content; off in calm mode and
+  for reduced motion; ignores clicks on cards, buttons and links.
+- **Light rays** are camera-facing planes with a gradient alpha mask, not cones: the cones showed
+  hard edges and a visible disc where they met the seabed.
+- **No section panels**: `common/Section.jsx` renders only a header; each section's cards float
+  directly on the water (`--shadow-text` keeps the loose header text readable over the scene).
 - **Frame budgets**: particles update at 30fps, caustics 20fps, seabed 15fps — each system checks a
   timestamp and skips its expensive work between ticks, independent of the actual render loop FPS.
 
@@ -197,6 +220,16 @@ CoralChat → askCoral(question, history)         [src/services/coral.js]
   transparently get the offline bank — no error is ever shown to them.
 - Coral's persona (identity rules, tone, easter egg, scope guard) is defined once, in
   `buildSystemPrompt()` inside `api/ask.js`, and mirrored in `coralFallback.js`'s rule set.
+- **Replies used to stop mid-sentence.** Gemini 2.5 "thinks" before answering and those hidden
+  tokens count against `maxOutputTokens`; at the old cap of 220 the thinking used ~200 and the
+  visible reply was cut after a few words (`finishReason: MAX_TOKENS`). `api/ask.js` now turns
+  thinking off for 2.5 Flash, allows 400 tokens, and trims any reply that still hits the cap back
+  to its last whole sentence. On the client, starting a new reply completes the one being typed
+  instead of cancelling its timer (which froze the bubble half-written).
+- **Pearl Dive** (`src/components/Game/`): a 30-second canvas mini-game, lazy-loaded. Opened from
+  the chat (chip, header button, or asking to play), the footer, or typing `play` on the page.
+  `pearlDiveEngine.js` is the game with no React in it; `PearlDive.jsx` is the dialog, score and
+  start/game-over screens. Best score is kept in `localStorage`.
 - **She also knows about the site itself, not just Pranati's career** — `siteMeta` in
   `src/data/portfolio.js` (React/Vite/Three.js/Gemini/Vercel, plus the repo URL) answers
   "what did you build this with?"-style questions, which previously fell through to a generic

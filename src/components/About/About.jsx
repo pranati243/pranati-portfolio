@@ -14,7 +14,7 @@ export default function About() {
       lead="The short version — Coral can fill in the rest."
     >
       <div className="about__grid">
-        <FadeInSection className="about__bio">
+        <FadeInSection className="about__bio glass">
           <p className="about__paragraph">{about.bio}</p>
 
           <h3 className="about__subhead">How I learn</h3>

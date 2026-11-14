@@ -1,0 +1,98 @@
+/* Two classes: `.glass` sets `position: relative`, and which stylesheet the
+   bundler emits last is not guaranteed (see the note on `.glass`). */
+.depth-gauge.glass {
+  position: fixed;
+  left: var(--space-lg);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + var(--space-lg));
+  z-index: var(--z-agent);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px 10px 14px;
+  border-radius: var(--radius-lg);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.depth-gauge.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.depth-gauge__track {
+  position: relative;
+  width: 3px;
+  height: 34px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, rgba(125, 211, 252, 0.6), rgba(56, 189, 248, 0.12));
+}
+
+.depth-gauge__marker {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--depth, 0) * (100% - 9px));
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: #e0f7ff;
+  box-shadow: 0 0 10px var(--glow), 0 0 0 2px rgba(56, 189, 248, 0.35);
+}
+
+.depth-gauge__readout {
+  display: flex;
+  flex-direction: column;
+  min-width: 96px;
+  line-height: 1.2;
+}
+
+.depth-gauge__meters {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.depth-gauge__meters small {
+  margin-left: 3px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.depth-gauge__zone {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ocean-accent-cyan);
+}
+
+/* Phones: just the number, so it takes a corner rather than half a row. */
+@media (max-width: 520px) {
+  .depth-gauge.glass {
+    left: var(--space-md);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + var(--space-md));
+    padding: 8px 12px 8px 10px;
+    gap: 9px;
+  }
+
+  .depth-gauge__track {
+    height: 22px;
+  }
+
+  .depth-gauge__readout {
+    min-width: 0;
+  }
+
+  .depth-gauge__zone {
+    display: none;
+  }
+
+  .depth-gauge__meters {
+    font-size: var(--text-base);
+  }
+}

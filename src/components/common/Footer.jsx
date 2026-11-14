@@ -1,6 +1,9 @@
 import { about } from '../../data/about.js';
+import { useCoral } from '../../context/CoralContext.jsx';
 
 export default function Footer() {
+  const { openGame } = useCoral();
+
   return (
     <footer className="footer">
       <svg className="footer__wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
@@ -12,6 +15,11 @@ export default function Footer() {
         />
       </svg>
       <div className="container">
+        {/* A small reward for making it all the way down. */}
+        <button type="button" className="btn btn--secondary btn--small footer__game" onClick={openGame}>
+          <span aria-hidden="true">🎮</span>
+          You reached the seabed. Play Pearl Dive?
+        </button>
         <p>
           Built by {about.name} — React, Three.js and a lot of blue.
         </p>

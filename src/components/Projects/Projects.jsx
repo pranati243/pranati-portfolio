@@ -16,7 +16,6 @@ export default function Projects() {
       eyebrow="01 — Work"
       title="Things I've built"
       lead="Each of these started as a problem I kept running into. Open one to read why it exists."
-      wide
     >
       <ul className="projects__grid" role="list">
         {projects.map((project, index) => (

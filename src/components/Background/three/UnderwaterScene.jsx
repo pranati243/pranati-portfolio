@@ -10,7 +10,11 @@ import CoralReef from './CoralReef.jsx';
 import SwimmingTurtle from './SwimmingTurtle.jsx';
 import LightRays from './LightRays.jsx';
 import Kelp from './Kelp.jsx';
-import { COLOR_PALETTE, FOG_CONFIG } from './config.js';
+import DepthAtmosphere from './DepthAtmosphere.jsx';
+import Whale from './Whale.jsx';
+import Anglerfish from './Anglerfish.jsx';
+import Plankton from './Plankton.jsx';
+import { DEPTH_COLORS, FOG_CONFIG } from './config.js';
 
 /**
  * Creature placement is hand-authored rather than random so the composition
@@ -60,6 +64,15 @@ const KELP = [
   { position: [5.5, -9.6, -15], height: 6 },
 ];
 
+/**
+ * Kept low, near the reef: at the bottom of the page that is the open water
+ * under the contact cards, so their lures are not hidden behind the content.
+ */
+const ANGLERFISH = [
+  { position: [-6.5, -6.2, -6], speed: 0.8, scale: 1.25 },
+  { position: [7, -5.2, -8.5], speed: 0.65, scale: 1 },
+];
+
 export default function UnderwaterScene({ config }) {
   const {
     particleCount = 1500,
@@ -67,13 +80,18 @@ export default function UnderwaterScene({ config }) {
     enableAnimations = true,
     enableCreatures = true,
     textureResolution = 512,
+    powerPreference,
   } = config;
+
+  // Phones: fewer plankton, and the anglerfish glow without real point lights.
+  const lowPower = powerPreference === 'low-power';
 
   return (
     <>
-      <color attach="background" args={[COLOR_PALETTE.deepWater]} />
+      <color attach="background" args={[DEPTH_COLORS.surface]} />
       <fog attach="fog" args={[FOG_CONFIG.color, FOG_CONFIG.near, FOG_CONFIG.far]} />
 
+      <DepthAtmosphere />
       <InteractiveCamera animate={enableAnimations} />
       <Lighting />
 
@@ -109,6 +127,19 @@ export default function UnderwaterScene({ config }) {
             <Kelp key={kelp.position.join()} {...kelp} animate={enableAnimations} />
           ))}
           <SwimmingTurtle position={[0, -1, -14]} scale={1.2} animate={enableAnimations} />
+
+          {/* Depth-zone life: each of these only exists in its own stretch of
+              the descent, so scrolling down keeps turning up something new. */}
+          <Whale animate={enableAnimations} />
+          <Plankton count={lowPower ? 110 : 220} animate={enableAnimations} />
+          {ANGLERFISH.map((angler) => (
+            <Anglerfish
+              key={angler.position.join()}
+              {...angler}
+              withLight={!lowPower}
+              animate={enableAnimations}
+            />
+          ))}
         </>
       )}
     </>

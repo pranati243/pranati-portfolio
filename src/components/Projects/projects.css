@@ -4,15 +4,12 @@
   grid-template-columns: 1fr;
 }
 
+/* Two columns at most. With four projects, three columns left the fourth card
+   alone on a second row beside a large empty gap; 2×2 fills the grid and gives
+   each card room for its buttons on one line. */
 @media (min-width: 700px) {
   .projects__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1180px) {
-  .projects__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

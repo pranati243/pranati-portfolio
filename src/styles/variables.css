@@ -28,7 +28,9 @@
   /* ---- Glassmorphism containers ---------------------------------------- */
   --glass-bg: rgba(10, 37, 64, 0.55);
   --glass-bg-strong: rgba(10, 37, 64, 0.75);
-  --glass-bg-soft: rgba(26, 58, 92, 0.42);
+  /* Cards sit directly on the water now (no outer section panel behind them),
+     so this carries more of the legibility than when it was a tint on a tint. */
+  --glass-bg-soft: rgba(13, 42, 72, 0.6);
   --glass-bg-hover: rgba(16, 52, 86, 0.72);
   --glass-border: rgba(56, 189, 248, 0.18);
   --glass-border-hover: rgba(56, 189, 248, 0.42);
@@ -49,16 +51,19 @@
   --shadow-md: 0 6px 20px rgba(2, 12, 24, 0.4);
   --shadow-lg: 0 16px 44px rgba(2, 12, 24, 0.5);
   --shadow-glow: 0 0 24px rgba(56, 189, 248, 0.25);
+  /* For text that sits straight on the water rather than on a glass card:
+     a soft dark halo keeps it readable when a fish swims behind it. */
+  --shadow-text: 0 1px 14px rgba(2, 12, 24, 0.85), 0 0 3px rgba(2, 12, 24, 0.6);
   --shadow-glow-hover: 0 0 38px rgba(56, 189, 248, 0.45);
 
   /* ---- Gradients -------------------------------------------------------- */
   --gradient-depth: linear-gradient(
     180deg,
-    #0f4c75 0%,
-    #0a3557 22%,
-    var(--ocean-deep-navy) 55%,
-    #06192c 80%,
-    var(--ocean-abyss) 100%
+    #0b4f74 0%,
+    #0a3d60 20%,
+    var(--ocean-deep-navy) 45%,
+    #06192c 72%,
+    #030d1c 100%
   );
   --gradient-accent: linear-gradient(135deg, var(--ocean-primary-blue), var(--ocean-accent-cyan));
   --gradient-accent-hover: linear-gradient(135deg, var(--ocean-accent-cyan), var(--ocean-teal-light));

@@ -89,6 +89,19 @@
   }
 }
 
+/* The bio was loose text inside the old section panel; with that gone it gets
+   its own card so the paragraphs are not sitting straight on the water. */
+.about__bio {
+  padding: var(--space-lg);
+  background: var(--glass-bg-soft);
+}
+
+@media (min-width: 768px) {
+  .about__bio {
+    padding: var(--space-xl);
+  }
+}
+
 .about__paragraph {
   color: var(--text-secondary);
   font-size: var(--text-base);
@@ -211,6 +224,7 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ocean-accent-cyan);
+  text-shadow: var(--shadow-text);
 }
 
 .resume__group-title:first-child {
@@ -262,7 +276,10 @@
   border: 1px solid var(--glass-border);
 }
 
+/* Capped line length: on a wide card these ran to ~110 characters, which is
+   tiring to read back along. */
 .resume__description {
+  max-width: 78ch;
   color: var(--text-secondary);
   font-size: var(--text-sm);
 }
@@ -281,6 +298,7 @@
 
 .resume__responsibilities li {
   position: relative;
+  max-width: 78ch;
   padding-left: var(--space-lg);
   color: var(--text-secondary);
   font-size: var(--text-sm);
@@ -471,6 +489,10 @@
   height: 60px;
   margin-bottom: var(--space-lg);
   opacity: 0.5;
+}
+
+.footer__game {
+  margin-bottom: var(--space-lg);
 }
 
 .footer__note {

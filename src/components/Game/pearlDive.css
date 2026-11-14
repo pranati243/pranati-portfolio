@@ -1,0 +1,117 @@
+.pearl-dive {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.pearl-dive__hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.pearl-dive__hud strong {
+  font-size: var(--text-lg);
+  color: var(--text-primary);
+}
+
+.pearl-dive__lives {
+  display: inline-flex;
+  gap: 3px;
+  font-size: var(--text-lg);
+  color: rgba(255, 143, 179, 0.25);
+}
+
+.pearl-dive__lives .is-full {
+  color: var(--ocean-coral);
+  text-shadow: 0 0 10px rgba(255, 107, 157, 0.6);
+}
+
+.pearl-dive__stage {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+}
+
+.pearl-dive__canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 56dvh;
+  /* Dragging on the canvas steers Coral; it must not scroll the dialog. */
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* Start and game-over screens, laid over the (still animating) water. */
+.pearl-dive__screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  text-align: center;
+  background: rgba(4, 18, 31, 0.62);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  animation: fadeIn 250ms var(--ease-out);
+}
+
+.pearl-dive__headline {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pearl-dive__copy {
+  max-width: 42ch;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.pearl-dive__final {
+  font-family: var(--font-heading);
+  color: var(--text-secondary);
+}
+
+.pearl-dive__final strong {
+  font-size: var(--text-4xl);
+  color: var(--ocean-accent-cyan);
+  text-shadow: 0 0 24px rgba(56, 189, 248, 0.5);
+}
+
+.pearl-dive__best {
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.pearl-dive__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+/* Phones: a taller playfield, so there is room to move up and down. */
+@media (max-width: 520px) {
+  .pearl-dive__canvas {
+    aspect-ratio: 4 / 5;
+  }
+
+  .pearl-dive__screen {
+    padding: var(--space-md);
+  }
+}

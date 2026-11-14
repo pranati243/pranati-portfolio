@@ -38,9 +38,40 @@ export function CoralProvider({ children }) {
 
   const consumeQueuedQuestion = useCallback(() => setQueuedQuestion(null), []);
 
+  // Pearl Dive, Coral's mini-game. It lives here because Coral is the way in:
+  // her chat, a footer link and a typed easter egg all open the same dialog.
+  const [gameOpen, setGameOpen] = useState(false);
+  const openGame = useCallback(() => setGameOpen(true), []);
+  const closeGame = useCallback(() => setGameOpen(false), []);
+
   const value = useMemo(
-    () => ({ isOpen, open, close, toggle, ask, queuedQuestion, consumeQueuedQuestion, unread, setUnread }),
-    [isOpen, open, close, toggle, ask, queuedQuestion, consumeQueuedQuestion, unread]
+    () => ({
+      isOpen,
+      open,
+      close,
+      toggle,
+      ask,
+      queuedQuestion,
+      consumeQueuedQuestion,
+      unread,
+      setUnread,
+      gameOpen,
+      openGame,
+      closeGame,
+    }),
+    [
+      isOpen,
+      open,
+      close,
+      toggle,
+      ask,
+      queuedQuestion,
+      consumeQueuedQuestion,
+      unread,
+      gameOpen,
+      openGame,
+      closeGame,
+    ]
   );
 
   return <CoralContext.Provider value={value}>{children}</CoralContext.Provider>;

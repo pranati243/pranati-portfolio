@@ -1,8 +1,9 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { useFrame } from '@react-three/fiber';
 import { AdditiveBlending } from 'three';
 import { COLOR_PALETTE, PARTICLE_CONFIG, UPDATE_INTERVALS } from './config.js';
+import { createDotTexture } from './dotTexture.js';
 
 /**
  * Marine snow / plankton drift — one THREE.Points object for the whole field.
@@ -13,6 +14,10 @@ export default function ParticleSystem({ count = 1500, animate = true }) {
   const pointsRef = useRef(null);
   const lastUpdateRef = useRef(0);
   const { bounds, animation } = PARTICLE_CONFIG;
+
+  // Round, soft motes — untextured points render as hard squares up close.
+  const dot = useMemo(() => createDotTexture(), []);
+  useEffect(() => () => dot.dispose(), [dot]);
 
   const { positions, velocities, phases } = useMemo(() => {
     const pos = new Float32Array(count * 3);
@@ -81,7 +86,8 @@ export default function ParticleSystem({ count = 1500, animate = true }) {
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
       <pointsMaterial
-        size={0.12}
+        map={dot}
+        size={0.2}
         color={COLOR_PALETTE.particles}
         transparent
         opacity={0.6}

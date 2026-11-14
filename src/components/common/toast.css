@@ -42,12 +42,14 @@
   background: rgba(56, 189, 248, 0.18);
 }
 
-/* On desktop the toast would sit on top of Coral's orb — nudge it clear. */
+/* On desktop the toast would sit on top of Coral's orb — move it to the left,
+   above the depth gauge that lives in that corner. (Two classes, to match the
+   base rule's specificity: as plain `.toast` this override never applied.) */
 @media (min-width: 768px) {
-  .toast {
-    left: var(--space-xl);
+  .toast.glass {
+    left: var(--space-lg);
     transform: none;
-    bottom: var(--space-xl);
+    bottom: calc(var(--space-lg) + 76px);
   }
 }
 
