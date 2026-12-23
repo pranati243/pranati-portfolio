@@ -47,10 +47,12 @@ export function getPortfolioContext() {
       name: p.name,
       description: p.description,
       techStack: p.techStack,
-      links: { github: p.githubUrl, demo: p.demoUrl || null },
-      whyIBuiltIt: typeof p.motivation === 'string' ? p.motivation : p.motivation?.problem,
+      links: { github: p.githubUrl || null, demo: p.demoUrl || null },
+      whyIBuiltIt: typeof p.motivation === 'string'
+          ? p.motivation
+          : Object.values(p.motivation || {}).join(' '),
       award: p.award || null,
-      status: p.inProgress ? 'in progress' : 'shipped',
+      status: p.inProgress ? p.statusLabel || 'in progress' : 'shipped',
     })),
     skills: skillCategories.reduce((acc, category) => {
       acc[category] = skills[category].items;

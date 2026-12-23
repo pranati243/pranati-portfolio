@@ -21,27 +21,23 @@ export const skills = {
   },
   Backend: {
     blurb: 'The machinery under the surface',
-    items: ['Flask', 'REST APIs', 'PHP', 'Docker'],
+    items: ['Flask', 'REST APIs', 'PHP'],
   },
   Databases: {
     blurb: 'Where everything is kept',
-    items: ['MongoDB', 'MySQL'],
+    items: ['MySQL', 'MongoDB'],
   },
   'Machine Learning': {
-    blurb: 'Current research direction',
-    items: ['Computer Vision', 'YOLO object detection', 'Model pipelines'],
+    blurb: 'Learning through my TIFR project',
+    items: ['Computer vision', 'Object detection (YOLO)'],
   },
-  'Cloud & Tools': {
+  'DevOps & Tools': {
     blurb: 'Daily drivers',
-    items: [
-      'AWS (basics)',
-      'GCP (basics)',
-      'Firebase Hosting',
-      'Git',
-      'GitHub',
-      'GitHub Actions (basics)',
-      'VS Code',
-    ],
+    items: ['Docker', 'Git', 'GitHub', 'GitHub Actions (basics)', 'VS Code'],
+  },
+  Cloud: {
+    blurb: 'Where things get deployed',
+    items: ['AWS (basics)', 'GCP (basics)', 'Firebase Hosting'],
   },
 };
 

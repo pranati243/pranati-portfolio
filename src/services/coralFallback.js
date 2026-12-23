@@ -68,12 +68,12 @@ const RULES = [
   {
     test: /(options|trading|finance|derivative|backtest)/i,
     reply: () =>
-      "Pranati's Options Strategy Engine generates, optimises and backtests options strategies in Python and Flask, with a React dashboard — built at her fintech internship.",
+      'At InfinityPool, Pranati built an equity backtesting framework and an engine that generates, optimises and backtests options strategies — Flask APIs, React frontends, all in Docker.',
   },
   {
-    test: /(ml|machine learning|ai research|computer vision|yolo|tifr|tata institute|research|detection|deep learning)/i,
+    test: /(\bml\b|wire.?bond|machine learning|ai research|computer vision|yolo|tifr|tata institute|research|detection|deep learning)/i,
     reply: () =>
-      "Pranati's at TIFR right now building a YOLO-based inspection pipeline that spots wirebond defects automatically — applied computer vision.",
+      "Pranati's at TIFR right now researching a YOLO-based way to spot faulty wire bonds automatically. It's still in the research phase, ahead of implementation.",
   },
   {
     test: /(eras|event|club|recruit|fest)/i,
@@ -85,7 +85,7 @@ const RULES = [
   {
     test: /(project|built|build|portfolio work|made|app|apps)/i,
     reply: () =>
-      `Pranati has built ${projects.length} projects — ${list(projects.map((p) => p.name.split(':')[0]))}. Which one do you want to hear about?`,
+      `Pranati has built ${list(projects.filter((p) => !p.inProgress).map((p) => p.name.split(':')[0]))}, and is researching ML-based wirebond inspection at TIFR. Which one do you want to hear about?`,
   },
   {
     test: /(skill|tech stack|technolog|language|framework|know|good at)/i,
@@ -93,9 +93,9 @@ const RULES = [
       `Pranati works across ${skillCategories.join(', ')} — mostly ${list(skills.Languages.items, 3)}, with ${list(skills.Frontend.items, 2)} on the front end.`,
   },
   {
-    test: /(award|achievement|won|win|prize|hackathon|competition)/i,
+    test: /(\brank|topper|award|achievement|won|win|prize|hackathon|competition)/i,
     reply: () =>
-      `Pranati took ${resume.achievements[0].title} for her event management system, and did Smart India Hackathon in 2024 and 2025.`,
+      'Pranati ranked 2nd in the IT department in her third year and took 3rd place at TechSparks, a national competition. She also did Smart India Hackathon in 2024 and 2025.',
   },
   {
     test: /(infinitypool|finnotech)/i,
@@ -126,7 +126,12 @@ const RULES = [
       "Her resume is right there in the Resume section — hit 'Download resume' and it's yours.",
   },
   {
-    test: /(contact|email|reach|hire|linkedin|github|phone)/i,
+    test: /(phone|mobile number|whatsapp)/i,
+    reply: () =>
+      `Pranati keeps her number off the site, but ${about.contact.email} is the best way to reach her.`,
+  },
+  {
+    test: /(contact|email|reach|hire|linkedin|github)/i,
     reply: () =>
       `Easiest way to reach Pranati is ${about.contact.email}, or find her on GitHub as pranati243.`,
   },
@@ -189,7 +194,7 @@ const RULES = [
   {
     test: /(learn|study now|currently|these days)/i,
     reply: () =>
-      "Right now Pranati's deep in object detection and model pipelines, while keeping a hand in the full-stack work she came from.",
+      "Right now Pranati's deep in object detection and YOLO models, while keeping a hand in the full-stack work she came from.",
   },
   {
     test: /(thank|thanks|cool|nice|awesome|great)/i,

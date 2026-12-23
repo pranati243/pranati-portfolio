@@ -7,7 +7,7 @@ export const about = {
   name: 'Pranati Arun',
   role: 'IT Undergraduate · Full-Stack & Applied ML',
   tagline: 'I build web apps that solve problems I actually ran into.',
-  bio: "Hey! I'm an IT undergraduate who likes building web applications that solve real problems — and lately, teaching models to see them. I've worked across the stack from database to UI, and I'm now applying machine learning to computer vision as a research intern at TIFR. When I'm not coding, you'll find me watching films, reading tech blogs, or working on side projects that make my daily life easier.",
+  bio: "Hey! I'm an IT undergraduate who likes building web applications that solve real problems — and lately, learning how to teach models to see them. I've worked across the stack from database to UI, and I'm now researching computer vision for wirebond inspection as a project intern at TIFR. When I'm not coding, you'll find me watching films, reading tech blogs, or working on side projects that make my daily life easier.",
   interests: [
     'Applied machine learning & computer vision',
     'Full-stack web development',
@@ -15,7 +15,7 @@ export const about = {
     'Movie watching',
   ],
   learningMindset:
-    "I believe the best way to learn is by building. Every project teaches me something new, whether it's a technical skill or how to debug a tricky problem at 2 AM. I'm not afraid to make mistakes — they're just opportunities to understand things better. Right now I'm going deep on object detection and model pipelines, while keeping one hand in the full-stack work I came from.",
+    "I believe the best way to learn is by building. Every project teaches me something new, whether it's a technical skill or how to debug a tricky problem at 2 AM. I'm not afraid to make mistakes — they're just opportunities to understand things better. Right now I'm going deep on object detection and YOLO models, while keeping one hand in the full-stack work I came from.",
   strengths: [
     'Quick learner who adapts to new technologies fast',
     'Strong problem-solving and debugging skills',
@@ -46,7 +46,6 @@ export const about = {
 
   contact: {
     email: 'pranati.arun@gmail.com',
-    phone: '+91 7045017168',
     location: 'Thane, Maharashtra',
     github: 'https://github.com/pranati243',
     linkedin: 'https://www.linkedin.com/in/pranati-arun',

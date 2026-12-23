@@ -1,6 +1,6 @@
 export const resume = {
   summary:
-    'IT undergraduate with hands-on experience across full-stack web development (Python/Flask, React, PHP) and current research experience applying machine learning to computer vision problems. Comfortable working across the stack from database to UI, with a growing focus on applied ML.',
+    'Information Technology undergraduate (CGPA 9.5/10, 2nd rank in department) with hands-on experience building full-stack web applications using Python/Flask, React and PHP/SQL, and an ongoing computer vision project with TIFR on ML-based wirebond inspection. Experienced in taking systems from backend APIs and databases through to user-facing interfaces, and containerising them with Docker.',
   education: [
     {
       degree: 'B.Tech in Information Technology',
@@ -30,10 +30,11 @@ export const resume = {
       duration: 'June 2026 — Present',
       current: true,
       description:
-        'Researching an ML-based inspection pipeline for the CMS Live Module, focused on automated wirebond inspection.',
+        'Working on the CMS Live Module – Wirebond Inspection using Machine Learning project, currently in its research phase.',
       responsibilities: [
-        'Building a YOLO-based object detection pipeline for automated wirebond defect identification',
-        'Reviewing existing detection architectures and datasets to design a suitable model pipeline ahead of implementation',
+        'Researching a YOLO-based computer vision approach for automated quality-control inspection of wire bonds',
+        'Studying YOLO model variants and their trade-offs between speed and accuracy',
+        'Examining wire bond imagery to work out the data collection and annotation needed to train a reliable detector before implementation begins',
       ],
     },
     {
@@ -43,11 +44,12 @@ export const resume = {
       distinction: 'Completed with distinction',
       distinctionNote: 'Offered an extension at the end of the internship',
       description:
-        'Built backtesting and options tooling for evaluating equity and derivatives trading strategies.',
+        'Full-stack developer on the firm’s trading tools, working across Python/Flask APIs, React frontends and Docker.',
       responsibilities: [
-        'Developed a backtesting framework in Python and Flask to evaluate equity trading strategies against historical data, with a React dashboard for visualising performance',
-        'Built an Options Strategy Engine to generate, optimise and backtest dynamic options strategies',
-        'Containerised the application with Docker for consistent deployment',
+        'Built a backtesting framework that lets users define an equity trading strategy and evaluate it against historical market data',
+        'Built an Options Strategy Engine that automatically generates, optimises and backtests options strategies',
+        'Developed React interfaces for configuring strategies and viewing the results returned by the Flask APIs',
+        'Containerised both applications with Docker for a consistent environment from development to deployment',
       ],
     },
     {
@@ -59,7 +61,7 @@ export const resume = {
       responsibilities: [
         'Built the Information Management System (IMS) for faculty and students using PHP and SQL, centralising data management and streamlining workflow between departments',
         'Designed and implemented secure web interfaces for data upload and multi-level approval workflows',
-        'Developed an Event Management & Club Recruitment platform to streamline fest coordination and recruitment; later migrated part of the stack to React and SQL',
+        'Developed an Event Management & Club Recruitment platform to streamline fest coordination and recruitment; later migrated part of the stack to React',
       ],
     },
   ],
@@ -70,16 +72,20 @@ export const resume = {
       organisation: 'Fr. CRIT',
       duration: 'June 2025 — June 2026',
       description:
-        'Supporting campus innovation and entrepreneurship through idea competitions, mentorship and hackathons.',
+        'Supported campus innovation and entrepreneurship through idea competitions, mentorship sessions and hackathons.',
     },
     {
       role: 'Member, E-Cell (Entrepreneurship Cell)',
       organisation: 'Fr. CRIT',
       duration: 'Aug 2024 — June 2026',
-      description: 'Organising project competitions, outreach programmes and innovation workshops.',
+      description: 'Organised project competitions, outreach programmes and innovation workshops.',
     },
   ],
   achievements: [
+    {
+      title: '2nd rank — Information Technology Department',
+      detail: 'Felicitated for the Third Year (2025–26) result',
+    },
     {
       title: '3rd place — TechSparks, national level competition',
       detail: 'For the Event Management and Club Recruitment System',

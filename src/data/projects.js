@@ -7,42 +7,59 @@
  */
 export const projects = [
   {
-    id: 'options-engine',
-    name: 'Options Strategy Engine',
+    id: 'wirebond',
+    name: 'CMS Live Module – Wirebond Inspection using Machine Learning',
     description:
-      'An intelligent system for automated options strategy generation, optimisation and backtesting, built alongside a Python/Flask backtesting framework with a React dashboard for visualising performance. Containerised with Docker.',
-    techStack: ['Python', 'Flask', 'React', 'Docker', 'Pandas', 'NumPy'],
+      'A computer vision project with TIFR to automate a slow, manual quality check: locating each wire bond in an image of a CMS Live Module and classifying it as good or defective, using YOLO object detection. Currently in the research phase, ahead of implementation.',
+    techStack: ['Python', 'YOLO', 'Computer Vision', 'Object Detection'],
+    motivation: {
+      problem:
+        'Wire bonds are the fine wire connections on a CMS Live Module, and checking them for defects is currently a slow, manual visual inspection. This project aims to automate that step, so faulty bonds can be flagged consistently and much faster than by eye.',
+      challenge:
+        'Before implementation begins, I am studying YOLO model variants and their trade-offs between speed and accuracy, and examining wire bond imagery to understand what data collection and annotation a reliable detector will need.',
+    },
+    order: 1,
+    featured: true,
+    inProgress: true,
+    statusLabel: 'Research phase',
+  },
+  {
+    id: 'options-engine',
+    name: 'Equity Backtesting Framework & Options Strategy Engine',
+    description:
+      'Two connected trading tools on one full-stack architecture: a framework that tests equity strategies against historical market data, and an engine that automatically generates, optimises and backtests options strategies. Flask REST APIs, React interfaces, packaged with Docker.',
+    techStack: ['Python', 'Flask', 'REST APIs', 'React', 'Docker'],
     githubUrl: 'https://github.com/pranati243/backtesting',
     demoUrl: 'https://options-backtest.shankh.tech/',
     motivation:
       'Built during my internship at InfinityPool Finnotech. I wanted to understand derivatives, payoff structures and risk–reward dynamics properly, so I built the thing that generates, optimises and backtests the strategies rather than just reading about them.',
-    order: 1,
+    order: 2,
     featured: true,
   },
    {
     id: 'eras',
     name: 'Event Management & Club Recruitment System',
     description:
-      'An internal web platform that streamlines fest coordination and club recruitment, with user authentication, live updates and an admin workflow for managing applicants. Part of the stack was later migrated to React and SQL.',
-    techStack: ['PHP', 'JavaScript', 'React', 'SQL', 'HTML5', 'CSS3'],
+      'An internal web platform that streamlines fest coordination and club recruitment, with user authentication, live updates and an admin workflow for managing applicants. Originally built in PHP and MySQL; part of it was later rebuilt with a React frontend.',
+    techStack: ['PHP', 'MySQL', 'React'],
     githubUrl: 'https://github.com/pranati243/ERAS',
     motivation:
       'This was my first full-stack project, built to replace the scattered spreadsheets and forms our clubs were using for fest coordination and recruitment. It went on to place 3rd at TechSparks, a national level competition.',
     award: '3rd place · TechSparks',
-    order: 2,
+    order: 3,
     featured: true,
   },
   {
     id: 'ims',
     name: 'Information Management System (IMS) for Fr. CRIT',
     description:
-      'A web-based information management system built for college use that enables faculty and students to store, update, and track academic and administrative data in a centralized platform.',
-    techStack: ['PHP', 'SQL', 'JavaScript', 'HTML5', 'CSS3'],
+      'A centralised system for managing faculty and student data, with secure interfaces for uploading information and multi-level approval workflows, improving efficiency across departments.',
+    techStack: ['PHP', 'MySQL'],
     githubUrl: 'https://github.com/pranati243/IMS_25',
     demoUrl: 'https://ims-25-omega.vercel.app/',
     motivation:
       'I built this system to streamline how faculty and students manage and access college-related data, replacing fragmented manual processes with a structured, reliable, and easy-to-use digital solution. It also meant designing secure interfaces for data upload and multi-level approval workflows between departments.',
-    order: 3,
+    order: 4,
     featured: true,
   },
   {
@@ -54,7 +71,7 @@ export const projects = [
     githubUrl: 'https://github.com/pranati243/LabLink',
     motivation:
       'I built this to solve a real problem we faced as students — often we didn’t know whether a required lab component was available until we physically went to the lab. This system makes availability transparent, saves time during lab hours, and improves how shared resources are managed.',
-    order: 4,
+    order: 5,
     featured: true,
   },
  

@@ -43,7 +43,9 @@ export default function ProjectCard({ project, onOpenMotivation }) {
             {project.award}
           </span>
         )}
-        {project.inProgress && <span className="project-card__status">In progress</span>}
+        {project.inProgress && (
+          <span className="project-card__status">{project.statusLabel || 'In progress'}</span>
+        )}
       </div>
 
       <h3 className="project-card__title">{project.name}</h3>
@@ -69,17 +71,19 @@ export default function ProjectCard({ project, onOpenMotivation }) {
             <ExternalIcon />
           </a>
         )}
-        <a
-          className="btn btn--secondary btn--small"
-          href={project.githubUrl}
-          target="_blank"
-          rel="noreferrer noopener"
-        >
-          <GithubIcon />
-          Code
-        </a>
+        {project.githubUrl && (
+          <a
+            className="btn btn--secondary btn--small"
+            href={project.githubUrl}
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            <GithubIcon />
+            Code
+          </a>
+        )}
         <button type="button" className="btn btn--ghost btn--small" onClick={onOpenMotivation}>
-          Why I built this
+          {project.inProgress ? 'About this work' : 'Why I built this'}
         </button>
         <button
           type="button"
@@ -105,6 +109,7 @@ ProjectCard.propTypes = {
     demoUrl: PropTypes.string,
     order: PropTypes.number,
     inProgress: PropTypes.bool,
+    statusLabel: PropTypes.string,
     award: PropTypes.string,
   }).isRequired,
   onOpenMotivation: PropTypes.func.isRequired,

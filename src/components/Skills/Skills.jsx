@@ -53,7 +53,17 @@ const CATEGORY_ICONS = {
       strokeLinejoin="round"
     />
   ),
-  'Cloud & Tools': (
+  Cloud: (
+    <path
+      d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 11.1 3.5 3.5 0 0 0 7 18Z"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  ),
+  'DevOps & Tools': (
     <path
       d="M14.7 6.3a4 4 0 0 1 5 5L16 15l-3.5 3.5a2.1 2.1 0 0 1-3-3L13 12l1.7-5.7ZM6 18l3-3"
       fill="none"

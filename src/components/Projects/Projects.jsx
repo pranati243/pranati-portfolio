@@ -15,7 +15,7 @@ export default function Projects() {
       id="projects"
       eyebrow="01 — Work"
       title="Things I've built"
-      lead="Each of these started as a problem I kept running into. Open one to read why it exists."
+      lead="Each of these started as a real problem that needed solving. Open one to read why it exists."
     >
       <ul className="projects__grid" role="list">
         {projects.map((project, index) => (
@@ -28,7 +28,11 @@ export default function Projects() {
       <Modal
         isOpen={Boolean(activeProject)}
         onClose={() => setActiveProject(null)}
-        title={activeProject ? `Why I built ${activeProject.name}` : ''}
+        title={
+          activeProject
+            ? `${activeProject.inProgress ? '' : 'Why I built '}${activeProject.name}`
+            : ''
+        }
       >
         {typeof motivation === 'string' ? (
           <p>{motivation}</p>
@@ -43,7 +47,9 @@ export default function Projects() {
               )}
               {motivation.challenge && (
                 <>
-                  <h4 className="projects__modal-heading">The hard part</h4>
+                  <h4 className="projects__modal-heading">
+                    {activeProject.inProgress ? 'Where it stands' : 'The hard part'}
+                  </h4>
                   <p>{motivation.challenge}</p>
                 </>
               )}

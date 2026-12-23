@@ -16,7 +16,7 @@ const CURRENT_ROLE = resume.experience.find((role) => role.current);
 // Everything here reads from the data files, so editing src/data is enough —
 // no stat can drift out of sync with the section it summarises.
 const STATS = [
-  { value: `${projects.length}`, label: 'Projects shipped' },
+  { value: `${projects.filter((project) => !project.inProgress).length}`, label: 'Projects shipped' },
   { value: `${resume.experience.length}`, label: 'Internships' },
   { value: `${allSkills.length}+`, label: 'Tools & tech' },
   { value: resume.education[0].cgpa.split('/')[0].trim(), label: 'CGPA' },
@@ -57,7 +57,8 @@ export default function Hero() {
           <p className="hero__intro">
             I build full-stack web apps that solve problems I actually ran into — a lab-inventory
             system my classmates use, a college IMS portal, an options engine that backtests its
-            own strategies. Right now I&rsquo;m teaching models to spot defects humans miss.
+            own strategies. Right now I&rsquo;m researching how a model can spot faulty wire bonds
+            faster than the human eye.
           </p>
         </FadeInSection>
 

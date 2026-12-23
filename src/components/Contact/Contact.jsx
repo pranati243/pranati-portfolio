@@ -65,23 +65,6 @@ const CHANNELS = [
       />
     ),
   },
-  {
-    key: 'phone',
-    label: 'Phone',
-    value: contact.phone,
-    href: `tel:${contact.phone.replace(/\s/g, '')}`,
-    external: false,
-    icon: (
-      <path
-        d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    ),
-  },
 ].filter((channel) => Boolean(channel.value));
 
 export default function Contact() {
