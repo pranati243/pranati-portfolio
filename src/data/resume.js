@@ -6,7 +6,7 @@ export const resume = {
       degree: 'B.Tech in Information Technology',
       institution: 'Fr. C. Rodrigues Institute of Technology, Vashi',
       year: 'Aug 2023 — June 2027 (expected)',
-      cgpa: '9.5 / 10',
+      cgpa: '9.56 / 10',
       details:
         'Focus on Software Engineering, Full-Stack Web Development, Databases, and Data Structures & Algorithms.',
     },
