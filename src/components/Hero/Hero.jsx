@@ -57,8 +57,8 @@ export default function Hero() {
           <p className="hero__intro">
             I build full-stack web apps that solve problems I actually ran into — a lab-inventory
             system my classmates use, a college IMS portal, an options engine that backtests its
-            own strategies. Right now I&rsquo;m researching how a model can spot faulty wire bonds
-            faster than the human eye.
+            own strategies. Most recently, my team at TIFR built an app that inspects wire bonds on
+            detector boards using computer vision.
           </p>
         </FadeInSection>
 

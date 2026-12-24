@@ -71,9 +71,9 @@ const RULES = [
       'At InfinityPool, Pranati built an equity backtesting framework and an engine that generates, optimises and backtests options strategies — Flask APIs, React frontends, all in Docker.',
   },
   {
-    test: /(\bml\b|wire.?bond|machine learning|ai research|computer vision|yolo|tifr|tata institute|research|detection|deep learning)/i,
+    test: /(\bml\b|wire.?bond|step.?hole|machine learning|ai research|computer vision|yolo|tifr|tata institute|research|detection|deep learning)/i,
     reply: () =>
-      "Pranati's at TIFR right now researching a YOLO-based way to spot faulty wire bonds automatically. It's still in the research phase, ahead of implementation.",
+      "At TIFR, Pranati's team of four built Stephole Inspector, an app that finds all 92 stepholes on a detector board scan and checks their wire bonds with YOLOv8. It reports back in under two minutes!",
   },
   {
     test: /(eras|event|club|recruit|fest)/i,
@@ -85,7 +85,7 @@ const RULES = [
   {
     test: /(project|built|build|portfolio work|made|app|apps)/i,
     reply: () =>
-      `Pranati has built ${list(projects.filter((p) => !p.inProgress).map((p) => p.name.split(':')[0]))}, and is researching ML-based wirebond inspection at TIFR. Which one do you want to hear about?`,
+      `Pranati has built ${list(projects.filter((p) => !p.inProgress).map((p) => p.name.split(':')[0]))}. Which one do you want to hear about?`,
   },
   {
     test: /(skill|tech stack|technolog|language|framework|know|good at)/i,

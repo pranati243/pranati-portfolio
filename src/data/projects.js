@@ -8,20 +8,20 @@
 export const projects = [
   {
     id: 'wirebond',
-    name: 'CMS Live Module – Wirebond Inspection using Machine Learning',
+    name: 'Stephole Inspector: Wire Bond Inspection using Machine Learning',
     description:
-      'A computer vision project with TIFR to automate a slow, manual quality check: locating each wire bond in an image of a CMS Live Module and classifying it as good or defective, using YOLO object detection. Currently in the research phase, ahead of implementation.',
-    techStack: ['Python', 'YOLO', 'Computer Vision', 'Object Detection'],
+      'An app built with TIFR, in a team of four, that inspects wire bonds on CMS detector boards. Upload a scan and it locates all 92 stepholes, checks the wires in each with YOLOv8, and produces a graded report in under two minutes on an ordinary CPU.',
+    techStack: ['Python', 'YOLOv8', 'OpenCV', 'PyTorch', 'FastAPI', 'Docker'],
     motivation: {
       problem:
-        'Wire bonds are the fine wire connections on a CMS Live Module, and checking them for defects is currently a slow, manual visual inspection. This project aims to automate that step, so faulty bonds can be flagged consistently and much faster than by eye.',
+        'Wire bonds are the fine wire connections on a CMS Live Module, and checking them for defects by eye is slow and varies from person to person. The app grades every board the same way, and a reviewer can still check or correct any result.',
       challenge:
-        'Before implementation begins, I am studying YOLO model variants and their trade-offs between speed and accuracy, and examining wire bond imagery to understand what data collection and annotation a reliable detector will need.',
+        'Real defects are rare, so there was very little to train on. On boards it had never seen, the detector found 783 of 790 wire sets, but it still misses many smaller defects like bent wires, dust and scratches. More labelled defect data is the next step.',
+      keyLearning:
+        'Our original plan compared each board with a perfect “golden” image, but that flagged every region of normal boards too. Testing it on real scans early is what led us to a better method.',
     },
     order: 1,
     featured: true,
-    inProgress: true,
-    statusLabel: 'Research phase',
   },
   {
     id: 'options-engine',

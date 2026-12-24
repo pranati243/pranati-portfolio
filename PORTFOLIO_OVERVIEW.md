@@ -37,7 +37,7 @@ src/
   App.jsx                      Page shell: nav, all sections in order, Coral, toast, easter eggs
 
   data/                        All site content — the "database"
-    projects.js                 5 projects: TIFR wirebond (research), trading tools, ERAS, IMS, LabLink
+    projects.js                 5 projects: Stephole Inspector (TIFR), trading tools, ERAS, IMS, LabLink
     skills.js                   Categories: Languages, Frontend, Backend, Databases, ML, DevOps & Tools, Cloud
     about.js                    Bio, interests, strengths/weaknesses, funFacts (for Coral), contact
     resume.js                   Education, experience (with `current`/`distinction` flags), achievements, activities

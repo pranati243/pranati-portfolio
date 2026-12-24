@@ -21,15 +21,15 @@ export const skills = {
   },
   Backend: {
     blurb: 'The machinery under the surface',
-    items: ['Flask', 'REST APIs', 'PHP'],
+    items: ['Flask', 'FastAPI', 'REST APIs', 'PHP'],
   },
   Databases: {
     blurb: 'Where everything is kept',
     items: ['MySQL', 'MongoDB'],
   },
   'Machine Learning': {
-    blurb: 'Learning through my TIFR project',
-    items: ['Computer vision', 'Object detection (YOLO)'],
+    blurb: 'Put to work in my TIFR project',
+    items: ['Computer vision', 'Object detection (YOLO)', 'OpenCV'],
   },
   'DevOps & Tools': {
     blurb: 'Daily drivers',

@@ -1,6 +1,6 @@
 export const resume = {
   summary:
-    'Information Technology undergraduate (CGPA 9.5/10, 2nd rank in department) with hands-on experience building full-stack web applications using Python/Flask, React and PHP/SQL, and an ongoing computer vision project with TIFR on ML-based wirebond inspection. Experienced in taking systems from backend APIs and databases through to user-facing interfaces, and containerising them with Docker.',
+    'Information Technology undergraduate (CGPA 9.56/10, 2nd rank in department) with hands-on experience building full-stack web applications using Python/Flask, React and PHP/SQL, and a computer vision app for wire bond inspection built with TIFR. Experienced in taking systems from backend APIs and databases through to user-facing interfaces, and containerising them with Docker.',
   education: [
     {
       degree: 'B.Tech in Information Technology',
@@ -30,11 +30,11 @@ export const resume = {
       duration: 'June 2026 — Present',
       current: true,
       description:
-        'Working on the CMS Live Module – Wirebond Inspection using Machine Learning project, currently in its research phase.',
+        'Built Stephole Inspector in a team of four: an app that inspects wire bonds on CMS detector boards using computer vision.',
       responsibilities: [
-        'Researching a YOLO-based computer vision approach for automated quality-control inspection of wire bonds',
-        'Studying YOLO model variants and their trade-offs between speed and accuracy',
-        'Examining wire bond imagery to work out the data collection and annotation needed to train a reliable detector before implementation begins',
+        'Built an inspection pipeline that aligns a board scan, locates all 92 stepholes and checks the wires in each one',
+        'Trained a YOLOv8 detector that found 783 of 790 wire sets on boards it had not seen; detecting rarer defects still needs more data',
+        'Delivered it as a FastAPI web app with review tools and printable reports, packaged with Docker to run offline',
       ],
     },
     {

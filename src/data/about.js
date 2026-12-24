@@ -7,7 +7,7 @@ export const about = {
   name: 'Pranati Arun',
   role: 'IT Undergraduate · Full-Stack & Applied ML',
   tagline: 'I build web apps that solve problems I actually ran into.',
-  bio: "Hey! I'm an IT undergraduate who likes building web applications that solve real problems — and lately, learning how to teach models to see them. I've worked across the stack from database to UI, and I'm now researching computer vision for wirebond inspection as a project intern at TIFR. When I'm not coding, you'll find me watching films, reading tech blogs, or working on side projects that make my daily life easier.",
+  bio: "Hey! I'm an IT undergraduate who likes building web applications that solve real problems — and lately, learning how to teach models to see them. I've worked across the stack from database to UI, and most recently, as a project intern at TIFR, my team built an app that uses computer vision to inspect wire bonds. When I'm not coding, you'll find me watching films, reading tech blogs, or working on side projects that make my daily life easier.",
   interests: [
     'Applied machine learning & computer vision',
     'Full-stack web development',
